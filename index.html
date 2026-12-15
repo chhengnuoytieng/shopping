@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <style>
+        #star{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+
+        }
+
+    </style>
+</head>
+<body>
+    <div id="star" class="">hello</div>
+    <script>
+        const rateStar=(()=>{
+            let a = document.getElementById("star")
+            a.innerHTML="⭐"
+            a.style.background="red"
+            a.style.fontSize="7rem"
+            setTimeout(()=>{
+                a.innerHTML="⭐"
+            a.style.background="blue"
+            a.style.fontSize="15rem"
+            },3000)
+        })
+        
+        rateStar()
+    </script>
+</body>
+</html>

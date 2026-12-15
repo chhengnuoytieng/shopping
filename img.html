@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Carousel</title>
+
+    <style>
+        h1 {
+            text-align: center;
+            letter-spacing: 1.5rem;
+        }
+
+        .container {
+            height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .img-container {
+            width: 30%;
+            overflow: hidden;
+        }
+
+        #move {
+            display: flex;
+            gap: 0;
+            transition: transform 0.5s linear;
+        }
+
+        #move img {
+            width: 100%;
+            height: 400px;
+            flex: 0 0 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Image Carousel</h1>
+
+    <div class="container">
+        <div class="img-container">
+
+            <div id="move">
+                <img src="https://plus.unsplash.com/premium_photo-1795542163203-f8f6a8bdb107?w=700" alt="Image 1">
+
+                <img src="https://images.unsplash.com/photo-1776581802297-5fdbaf3dd9c7?w=700" alt="Image 2">
+
+                <img src="https://images.unsplash.com/photo-1795103642879-7130587c4cf0?w=700" alt="Image 3">
+
+                <img src="https://media.istockphoto.com/id/2170041073/photo/neon-sign-for-motorcycle-service-parts.webp?w=600" alt="Image 4">
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const move = document.getElementById("move");
+        const images = document.querySelectorAll("#move img");
+
+        let start = 0;
+
+        function nextSlide() {
+
+            start++;
+
+            if (start >= images.length) {
+                start = 0;
+            }
+
+            move.style.transform =
+                `translateX(${-start * 100}%)`;
+        }
+
+        setInterval(nextSlide, 2000);
+    </script>
+
+</body>
+</html>
